@@ -144,13 +144,13 @@ export const swatchSize = 28;
 /** Mood-Kreise (wie Instagram-Stories) */
 export const story = { size: 80, gap: 14, badge: 24, ring: 3, inset: 3, glow: 6 } as const;
 
-/** Landesfarben (Daten-Farben fürs Länder-Zeichen): Streifen von oben nach unten, Höhenanteile. */
-export const flags = {
-  GER: { stripes: ['#000000', '#DD0000', '#FFCE00'], weights: [1, 1, 1] },
-  SP: { stripes: ['#AA151B', '#F1BF00', '#AA151B'], weights: [1, 2, 1] },
+/** Landesfarben pro Buchstabe des Ländercodes (G·E·R schwarz-rot-gold, S·P rot-gelb). "ink" = Textfarbe statt Schwarz.
+ *  Rot und Gold je Theme angepasst, damit sie auf Lila-Weiß und Blaugrau lesbar bleiben (≥ 3:1). */
+export const flags = { GER: ['ink', 'red', 'gold'], SP: ['red', 'gold'] } as const;
+export const flagColors = {
+  light: { red: '#D01F2C', gold: '#A87A00' },
+  dark: { red: '#FF4B55', gold: '#FFCE00' },
 } as const;
-/** Maße des Ländercodes aus Titel-Schrift (Breite je Buchstabe, Oberkante der Großbuchstaben, Grundlinie) */
-export const countryCode = { charW: 14, pad: 2, capTop: 5, baseline: 23 } as const;
 
 /** Sammlungen: Flächenfarbe je Sammlung (Weiß darauf ≥ 5.5:1). Nur für Sammlungs-Karte und -Kopf. */
 export const collectionTint = {

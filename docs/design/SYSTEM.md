@@ -142,8 +142,7 @@ Sammlungs-Karte im Home-Feed, alle 10 Kacheln eine: Foto des ersten Spots als Hi
 Runde Story-Kreise (`story`-Token, eigener SVG-Ring) statt der Farbpunkte, unter den Kategorie-Reitern. Moods (`src/data/moods.ts`) werden automatisch aus Kategorie, Farben und Stichworten gebildet (kein DB-Feld): Urban Aesthetic, Ruhig, Natürlich, Verspielt, Romantisch, Dunkel & Moody, Modern & Clean. Foto im Kreis = beliebtester Spot der Stadt mit diesem Mood. Ausgewählt = größer und stärker leuchtend, die anderen treten zurück. Farben sind jetzt nur noch in der Suche.
 
 ## CountryCode (Landesfarben)
-`<CountryCode country="GER|SP" />` in `CityButton`: der Ländercode selbst trägt die Landesfarben als Streifen in den Buchstaben (SVG-Text mit hartem Verlauf, Farben aus `flags`). Schwarz (GER) wird im Dunkelmodus zu `asphalt`.
-
+`<CountryCode country="GER|SP" />` in `CityButton`: jeder Buchstabe in einer Farbe der Landesflagge (G·E·R schwarz-rot-gold, S·P rot-gelb). Schwarz = Textfarbe (`ink`), damit es im Dunkelmodus lesbar bleibt. Rot und Gold je Theme in `flagColors` (≥ 3:1). Früher waagerechte Streifen im Buchstaben, das sah unruhig aus und wurde ersetzt (28.11.).
 ## Suche (`app/search.tsx`)
 Textsuche (Name, Viertel, Beschreibung, Kategorie, Mood; ohne Akzente) + ausklappbare Filter: Stadt, Kategorie, Mood, Farbe, Entfernung, „nur mit echten Fotos von Nutzern“. Ergebnis als `Masonry`. Einstieg: Lupe oben auf Home.
 
