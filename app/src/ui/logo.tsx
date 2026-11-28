@@ -12,10 +12,10 @@ export function LocaraMark({ size = logo.size }: { size?: number }) {
   // Mehrere Instanzen (Home + Entdecken liegen gleichzeitig im Speicher) brauchen eigene Verlaufs-IDs.
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   const corners = [
-    { k: 'tl', d: 'M11 25V19Q11 11 19 11H25', from: [11, 25], to: [25, 11], a: c.logoTop0, b: c.logoTop1 },
-    { k: 'tr', d: 'M53 25V19Q53 11 45 11H39', from: [39, 11], to: [53, 25], a: c.logoTop1, b: c.logoTop0 },
-    { k: 'bl', d: 'M11 39V45Q11 53 19 53H25', from: [11, 39], to: [25, 53], a: c.logoBL0, b: c.logoBL1 },
-    { k: 'br', d: 'M53 39V45Q53 53 45 53H39', from: [53, 39], to: [39, 53], a: c.logoBR1, b: c.logoBR0 },
+    { k: 'tl', d: 'M11 22V18Q11 11 18 11H22', from: [11, 22], to: [22, 11], a: c.logoTop0, b: c.logoTop1 },
+    { k: 'tr', d: 'M53 22V18Q53 11 46 11H42', from: [42, 11], to: [53, 22], a: c.logoTop1, b: c.logoTop0 },
+    { k: 'bl', d: 'M11 42V46Q11 53 18 53H22', from: [11, 42], to: [22, 53], a: c.logoBL0, b: c.logoBL1 },
+    { k: 'br', d: 'M53 42V46Q53 53 46 53H42', from: [53, 42], to: [42, 53], a: c.logoBR1, b: c.logoBR0 },
   ];
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64" fill="none" accessible accessibilityRole="header" accessibilityLabel="Locara">
@@ -27,7 +27,7 @@ export function LocaraMark({ size = logo.size }: { size?: number }) {
           </LinearGradient>
         ))}
       </Defs>
-      {corners.map((p) => <Path key={p.k} d={p.d} stroke={`url(#${id}${p.k})`} strokeWidth={7} strokeLinecap="round" />)}
+      {corners.map((p) => <Path key={p.k} d={p.d} stroke={`url(#${id}${p.k})`} strokeWidth={6} strokeLinecap="round" />)}
     </Svg>
   );
 }
