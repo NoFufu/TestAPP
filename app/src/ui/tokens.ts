@@ -24,10 +24,10 @@ export const palette = {
     sunTrack: '#E1DEEA',
     dock: 'rgba(251,250,254,0.94)', // schwebende Tab-Leiste
     onDock: '#1B1A22',
-    logoA0: '#7B3FD4',    // Locara-Symbol (hell abgedunkelt, damit die Form sichtbar bleibt)
-    logoA1: '#9D6FE2',
-    logoB0: '#4F318F',
-    logoB1: '#9C74D6',
+    // Locara-Symbol (vier Sucher-Ecken), Kontrast-Variante für hellen Grund: obere Ecken lila, untere dunkel
+    logoTop0: '#6F3FC8', logoTop1: '#9468E0',
+    logoBL0: '#2A1E4F', logoBL1: '#4A3A7A',
+    logoBR0: '#2A1E4F', logoBR1: '#4A3A7A',
     accent: '#6A55B8',    // Story-Ringe, aktiver Tab
     dockActive: '#E2DCF5', // aktiver Knopf in der Tab-Leiste
   },
@@ -51,10 +51,10 @@ export const palette = {
     sunTrack: '#333D49',
     dock: 'rgba(50,60,74,0.94)',
     onDock: '#E8ECF2',
-    logoA0: '#9452EA',
-    logoA1: '#E8D1FF',
-    logoB0: '#FFFFFF',
-    logoB1: '#A179D1',
+    // Kontrast-Variante für dunklen Grund: obere Ecken und unten rechts lila, unten links hell
+    logoTop0: '#8B54DE', logoTop1: '#B48CF2',
+    logoBL0: '#FFFFFF', logoBL1: '#C9B2F2',
+    logoBR0: '#8B54DE', logoBR1: '#B48CF2',
     accent: '#8F7FE0',
     dockActive: '#4A4468',
   },
