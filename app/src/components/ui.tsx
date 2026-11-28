@@ -1,8 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
-import { CATS, CITIES, CITY_NAMES, type City } from '../data/spots';
+import { CATS, CITY_NAMES, type City } from '../data/spots';
 import { useStore } from '../store';
-import { CountryCode, T, Tab, haptic, space, useColors } from '../ui';
+import { T, Tab, haptic, space, useColors } from '../ui';
 
 /** Reiter „Alle“ + Kategorien (mehrere wählbar). Gilt für Karte und Raster. Die Mood-Kreise stehen separat (`MoodStories`). */
 export function FilterBar() {
@@ -22,7 +22,7 @@ const s = StyleSheet.create({
   bar: { gap: space.xl, paddingHorizontal: space.lg },
 });
 
-/** Land (grau) + Stadt. Tippen wechselt zur nächsten Stadt. */
+/** Stadt. Tippen wechselt zur nächsten Stadt. (Ländercode aus dem Header genommen 28.11., `CountryCode` bleibt für später.) */
 export function CityButton({ onSwitch }: { onSwitch?: (c: City) => void }) {
   const c = useColors();
   const { city, setCity } = useStore();
@@ -30,7 +30,6 @@ export function CityButton({ onSwitch }: { onSwitch?: (c: City) => void }) {
   return (
     <Pressable hitSlop={space.sm} accessibilityRole="button" accessibilityLabel={`Stadt: ${city}. Tippen für ${next}`}
       onPress={() => { haptic.select(); setCity(next); onSwitch?.(next); }} style={s.city}>
-      <CountryCode country={CITIES[city].country} />
       <T variant="title">{city}</T>
       <Ionicons name="chevron-down" size={18} color={c.asphalt} />
     </Pressable>
