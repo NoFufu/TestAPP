@@ -23,6 +23,7 @@
 - Fokus der App: **Locations**. Keine Klamotten-/Markenangaben.
 
 ## Technik
+- **Vorschau im Handyformat (Claude kann selbst nachsehen):** `cd app && npm run preview` (oder `node scripts/preview.js <ordner>`) baut den Web-Export und macht PNGs (iPhone 14, Dunkel + Hell) von Home, Suche, Freunde, Gemerkt, Profil; danach mit Read ansehen. Karten sind Platzhalter, Schatten/Haptik/Schrift können von iOS abweichen. Nur für Layout und Farben, nicht als Ersatz für den Test in Expo Go. Dafür gibt es `metro.config.js` + `app/web-stubs/` (greifen nur bei `--platform web`).
 - **Design-System:** `app/src/ui/` (Tokens + Bausteine), Doku `docs/design/SYSTEM.md`. In Screens keine Hex-Farben, Pixelwerte oder Schriftgrößen direkt, immer Tokens/Bausteine. Fehlt etwas, im System ergänzen.
 - App: Expo (SDK 58) + Expo Router + TypeScript in `app/`. Tabs kommen aus `expo-router/js-tabs`. Icons: `@expo/vector-icons` (Ionicons).
 - Pakete mit `npx expo install <paket>` hinzufügen. `app/.npmrc` setzt `legacy-peer-deps=true` (Peer-Konflikt react/react-dom 19.3). Schlägt `expo install` fehl, die Version aus `node_modules/expo/bundledNativeModules.json` nehmen und mit `npm install` installieren.

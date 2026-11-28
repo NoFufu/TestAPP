@@ -28,7 +28,8 @@ export const palette = {
     logoTop0: '#6F3FC8', logoTop1: '#9468E0',
     logoBL0: '#2A1E4F', logoBL1: '#4A3A7A',
     logoBR0: '#2A1E4F', logoBR1: '#4A3A7A',
-    accent: '#6A55B8',    // Story-Ringe, aktiver Tab
+    accent: '#6A55B8',    // Hauptknöpfe, gewählte Chips, Reiter-Strich, aktiver Tab
+    onAccent: '#FFFFFF',  // Text auf Akzent (5.8:1)
     dockActive: '#E2DCF5', // aktiver Knopf in der Tab-Leiste
   },
   dark: {
@@ -55,7 +56,8 @@ export const palette = {
     logoTop0: '#8B54DE', logoTop1: '#B48CF2',
     logoBL0: '#FFFFFF', logoBL1: '#C9B2F2',
     logoBR0: '#8B54DE', logoBR1: '#B48CF2',
-    accent: '#8F7FE0',
+    accent: '#9A8BEA',
+    onAccent: '#161B22',  // 6:1 auf Akzent
     dockActive: '#4A4468',
   },
 } as const;
@@ -161,9 +163,9 @@ export const collectionCard = { height: 200, photoW: 84, photoH: 112, tilt: 7 } 
 
 /** Mood-Farben: Ring-Verlauf aus zwei Farben, die zusammenpassen (z. B. Grün → Gelb), bewusst gedeckt. Nur für Story-Ringe und den Rand der aktiven Karten-Kachel. */
 export const moodRing = {
-  urban: ['#E8925A', '#C9606A'], ruhig: ['#7FB4E0', '#8FC9B8'], natuerlich: ['#74C28A', '#D9C95A'],
-  verspielt: ['#EFC95A', '#E58AA8'], romantisch: ['#E58AB0', '#B58AD6'], dunkel: ['#8E7FD6', '#5E8FD0'],
-  modern: ['#9DB0C4', '#B9A8C9'],
+  urban: ['#F08A4B', '#D4505F'], ruhig: ['#6FAEE8', '#7BD0BA'], natuerlich: ['#66C783', '#E2D04A'],
+  verspielt: ['#F5C94A', '#EE7FA3'], romantisch: ['#F27FB0', '#B27FE0'], dunkel: ['#8B78E0', '#5589DA'],
+  modern: ['#93AAC4', '#B79FCC'],
 } as const;
 
 /** Pin in der Orts-Auswahl (Höhe in Pixeln) */

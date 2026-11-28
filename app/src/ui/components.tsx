@@ -30,7 +30,7 @@ type ButtonProps = Omit<PressableProps, 'children'> & {
 /** primary = Tinte gefüllt (Hauptaktion), secondary = Rahmen, ghost = nur Text. */
 export function Button({ label, variant = 'primary', icon, loading, disabled, style, ...rest }: ButtonProps) {
   const c = useColors();
-  const fg = variant === 'primary' ? c.onInk : c.ink;
+  const fg = variant === 'primary' ? c.onAccent : c.ink;
   return (
     <Pressable
       accessibilityRole="button"
@@ -38,8 +38,8 @@ export function Button({ label, variant = 'primary', icon, loading, disabled, st
       disabled={disabled || loading}
       style={({ pressed }) => [
         s.btn,
-        variant === 'primary' && { backgroundColor: c.ink },
-        variant === 'secondary' && { borderWidth: 1.5, borderColor: c.ink },
+        variant === 'primary' && { backgroundColor: c.accent },
+        variant === 'secondary' && { borderWidth: 1.5, borderColor: c.accent },
         { opacity: disabled ? 0.4 : pressed ? 0.75 : 1 },
         style,
       ]}
@@ -97,11 +97,11 @@ export function Chip({ label, selected, dot, onPress }: ChipProps) {
       accessibilityState={onPress ? { selected: !!selected } : undefined}
       style={({ pressed }) => [
         s.chip,
-        { backgroundColor: selected ? c.ink : c.surface, borderColor: selected ? c.ink : c.line, opacity: pressed ? 0.75 : 1 },
+        { backgroundColor: selected ? c.accent : c.surface, borderColor: selected ? c.accent : c.line, opacity: pressed ? 0.75 : 1 },
       ]}
     >
       {dot ? <View style={[s.dot, { backgroundColor: dot }]} /> : null}
-      <Text style={[type.label, { color: selected ? c.onInk : c.ink }]}>{label}</Text>
+      <Text style={[type.label, { color: selected ? c.onAccent : c.ink }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -113,7 +113,7 @@ export function Tab({ label, selected, onPress }: { label: string; selected?: bo
   return (
     <Pressable onPress={onPress} accessibilityRole="tab" accessibilityState={{ selected: !!selected }} style={s.tab}>
       <Text style={[type.name, { color: selected ? c.ink : c.asphalt }]}>{label}</Text>
-      <View style={[s.tabLine, { backgroundColor: selected ? c.ink : 'transparent' }]} />
+      <View style={[s.tabLine, { backgroundColor: selected ? c.accent : 'transparent' }]} />
     </Pressable>
   );
 }

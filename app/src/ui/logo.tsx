@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { View } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 import { useColors } from './theme';
 import { logo } from './tokens';
@@ -18,7 +19,8 @@ export function LocaraMark({ size = logo.size }: { size?: number }) {
     { k: 'br', d: 'M53 42V46Q53 53 46 53H42', from: [53, 42], to: [42, 53], a: c.logoBR1, b: c.logoBR0 },
   ];
   return (
-    <Svg width={size} height={size} viewBox="0 0 64 64" fill="none" accessible accessibilityRole="header" accessibilityLabel="Locara">
+    <View accessible accessibilityRole="header" accessibilityLabel="Locara">
+    <Svg width={size} height={size} viewBox="0 0 64 64" fill="none">
       <Defs>
         {corners.map((p) => (
           <LinearGradient key={p.k} id={`${id}${p.k}`} x1={p.from[0]} y1={p.from[1]} x2={p.to[0]} y2={p.to[1]} gradientUnits="userSpaceOnUse">
@@ -29,5 +31,6 @@ export function LocaraMark({ size = logo.size }: { size?: number }) {
       </Defs>
       {corners.map((p) => <Path key={p.k} d={p.d} stroke={`url(#${id}${p.k})`} strokeWidth={6} strokeLinecap="round" />)}
     </Svg>
+    </View>
   );
 }

@@ -87,9 +87,9 @@ export default function Search() {
         <View style={st.bar}>
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`Filter${count ? `, ${count} aktiv` : ''}`}
             onPress={() => { haptic.select(); setOpen(!open); }}
-            style={[st.filterBtn, { backgroundColor: open || count ? c.ink : c.surface, borderColor: open || count ? c.ink : c.line }]}>
-            <Ionicons name="options-outline" size={16} color={open || count ? c.onInk : c.ink} />
-            <T variant="label" style={{ color: open || count ? c.onInk : c.ink }}>Filter{count ? ` · ${count}` : ''}</T>
+            style={[st.filterBtn, { backgroundColor: open || count ? c.accent : c.surface, borderColor: open || count ? c.accent : c.line }]}>
+            <Ionicons name="options-outline" size={16} color={open || count ? c.onAccent : c.ink} />
+            <T variant="label" style={{ color: open || count ? c.onAccent : c.ink }}>Filter{count ? ` · ${count}` : ''}</T>
           </Pressable>
           {count ? <Pressable hitSlop={space.md} accessibilityRole="button" onPress={reset}><T variant="label" color="asphalt">Zurücksetzen</T></Pressable> : null}
           <View style={{ flex: 1 }} />

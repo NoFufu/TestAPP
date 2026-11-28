@@ -167,3 +167,6 @@ Nur die Kategorie-Reiter bleiben oben haften. Die Mood-Kreise (`MoodStories`) sc
 ## Locara-Symbol (Header)
 `<LocaraMark size?>` in `src/ui/logo.tsx`: **vier** offene, abgerundete Sucher-Ecken (Fokus-Rahmen, wie in den App-Icon-Varianten der Übergabe), SVG mit Verläufen, **ohne Kachel, Rahmen, Schatten und ohne Schriftzug**. Steht links im Header von Home und Entdecken (36 px, Token `logo.size`). Kontrast-Varianten je Theme über Tokens `logoTop*`, `logoBL*`, `logoBR*`: dunkler Grund = obere Ecken und unten rechts lila, unten links weiß; heller Grund = obere Ecken lila, untere dunkel. Label für Screenreader: „Locara“. Verlaufs-IDs je Instanz (`useId`).
 Name **Locara** ist vorläufig (Marke/Store nicht geprüft). Geändert nur: Anzeigename und Berechtigungs-Texte in `app.json`, zwei sichtbare Sätze. Unverändert: Bundle-ID, Android-Package, Slug, Scheme `fitspot`, Datenbank.
+
+## Mehr Farbe: Akzent (28.11.)
+`accent` (Lila) trägt jetzt: Hauptknöpfe (`Button primary`, Text `onAccent`), Rahmen von `secondary`, gewählte Chips, Strich unter dem gewählten Reiter, aktiver Knopf der Tab-Leiste, Filter-Knopf der Suche. Dunkel `#9A8BEA` mit dunklem Text (6:1), hell `#6A55B8` mit weißem Text (5.8:1). Mood-Ringe etwas kräftiger. Kirsche bleibt nur für Merken/Likes/Ungelesen.
