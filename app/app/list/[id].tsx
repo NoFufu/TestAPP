@@ -38,7 +38,7 @@ export default function ListScreen() {
       `📸 ${list.name}`,
       ...items.map((s, i) => `${i + 1}. ${s.name}${s.area ? ` (${s.area})` : ''}`),
       route ? `\nRoute zu Fuß: ${route}` : '',
-      `\nIn fitspot öffnen: ${shareUrl(list.share_token)}`,
+      `\nIn Locara öffnen: ${shareUrl(list.share_token)}`,
     ];
     track('list_shared');
     await Share.share({ message: lines.filter(Boolean).join('\n') });

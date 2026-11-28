@@ -11,7 +11,7 @@ import { MapSearch } from '../../src/components/MapSearch';
 import { MOODS, moodTint } from '../../src/data/moods';
 import { BIELEFELD, CITIES, catInfo, distanceKm, fmtDist } from '../../src/data/spots';
 import { useStore } from '../../src/store';
-import { PhotoGrid, PhotoPin, T, hit, hotZone, radius, space, useColors, useIsDark, dock, withAlpha } from '../../src/ui';
+import { LocaraMark, PhotoGrid, PhotoPin, T, hit, hotZone, radius, space, useColors, useIsDark, dock, withAlpha } from '../../src/ui';
 
 type Mode = 'map' | 'grid';
 const CARD_W = 150;
@@ -180,7 +180,7 @@ export default function Explore() {
         onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}
       >
         <View style={st.top}>
-          <T variant="title" accessibilityRole="header">fitspot</T>
+          <LocaraMark />
           <CityButton onSwitch={() => setSelId(null)} />
           <View style={{ flex: 1 }} />
           <Pressable onPress={() => setSearchOpen(!searchOpen)} hitSlop={space.sm} accessibilityRole="button" accessibilityState={{ expanded: searchOpen }}

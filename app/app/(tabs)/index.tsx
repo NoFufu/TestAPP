@@ -10,7 +10,7 @@ import { collectionsFor } from '../../src/data/collections';
 import { AI_SPOT_IDS, PHOTO_SPOT_IDS } from '../../src/data/images';
 import { fmtDist } from '../../src/data/spots';
 import { useStore } from '../../src/store';
-import { IconButton, Masonry, Skeleton, T, pinRatio, space, useColors, type Pin, dock } from '../../src/ui';
+import { IconButton, LocaraMark, Masonry, Skeleton, T, pinRatio, space, useColors, type Pin, dock } from '../../src/ui';
 
 const CHUNK = 10;
 
@@ -51,7 +51,7 @@ export default function Home() {
         contentContainerStyle={{ paddingBottom: dock.clearance }}
       >
         <View style={st.bar}>
-          <T variant="title" accessibilityRole="header">fitspot</T>
+          <LocaraMark />
           <CityButton />
           <View style={{ flex: 1 }} />
           <IconButton icon="search" size={26} label="Suchen und filtern" onPress={() => router.push('/search')} />

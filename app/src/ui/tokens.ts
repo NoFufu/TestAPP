@@ -24,6 +24,10 @@ export const palette = {
     sunTrack: '#E1DEEA',
     dock: 'rgba(251,250,254,0.94)', // schwebende Tab-Leiste
     onDock: '#1B1A22',
+    logoA0: '#7B3FD4',    // Locara-Symbol (hell abgedunkelt, damit die Form sichtbar bleibt)
+    logoA1: '#9D6FE2',
+    logoB0: '#4F318F',
+    logoB1: '#9C74D6',
     accent: '#6A55B8',    // Story-Ringe, aktiver Tab
     dockActive: '#E2DCF5', // aktiver Knopf in der Tab-Leiste
   },
@@ -47,6 +51,10 @@ export const palette = {
     sunTrack: '#333D49',
     dock: 'rgba(50,60,74,0.94)',
     onDock: '#E8ECF2',
+    logoA0: '#9452EA',
+    logoA1: '#E8D1FF',
+    logoB0: '#FFFFFF',
+    logoB1: '#A179D1',
     accent: '#8F7FE0',
     dockActive: '#4A4468',
   },
@@ -166,3 +174,6 @@ export const chat = { spotW: 200, spotH: 120, badge: 18 } as const;
 
 /** Hot Zones auf der Karte (Meter): Spots innerhalb `merge` zählen zusammen, ab `min` Fotos wird ein Kreis gezeichnet. */
 export const hotZone = { color: '#FF5A36', merge: 450, min: 5, base: 200, per: 45, max: 700, fill: 0.2, stroke: 0.55 } as const;
+
+/** Locara-Symbol im Header (logische Pixel) */
+export const logo = { size: 36 } as const;

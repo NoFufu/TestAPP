@@ -177,7 +177,7 @@ Pins kleiner, unten eine wischbare Spot-Leiste wie bei Apple Karten ✅ (27.11.)
 | Fokus | **Locations** (geändert 27.11.): Home zeigt Spots, Fotos mit Personen nur als Beispiel |
 | Echte Fotos | Ja, später. Bis dahin sucht Claude echte Bielefelder Spots (Orte, keine fremden Fotos) als Basis heraus |
 | Kommentare | Vorerst **nur Likes** |
-| Name | „fitspot" ist nur ein **Platzhalter** |
+| Name | „fitspot" war Platzhalter, seit 28.11. vorläufig **Locara** (Symbol statt Schriftzug im Header; Marke/Store ungeprüft) |
 | Karte | Dringend: **richtige Apple-Maps-Karte** im Stil der Karten-App (randlos, Standort, Foto-Pins) → vorgezogen als Etappe **D0** |
 
 ## 9. Testphase-Einstellungen (vor dem öffentlichen Test zurückdrehen!)

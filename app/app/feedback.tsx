@@ -31,7 +31,7 @@ export default function Feedback() {
       </View>
       {done ? (
         <View style={[st.pad, { gap: space.lg }]}>
-          <T>Danke! Jede Rückmeldung hilft uns, fitspot besser zu machen.</T>
+          <T>Danke! Jede Rückmeldung hilft uns, Locara besser zu machen.</T>
           <Button label="Fertig" onPress={() => router.back()} />
         </View>
       ) : (
