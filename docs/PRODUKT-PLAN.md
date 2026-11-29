@@ -208,3 +208,9 @@ Außerdem offen aus der Testphase-Vorbereitung (docs/TESTPHASE.md): Konto lösch
 ## 11. Freunde und Chat (28.11.2026)
 ✅ Migration 0014 (`friendships`, `messages`), Rechte per Test bewiesen: Nachrichten nur zwischen angenommenen Freunden, nur Absender und Empfänger lesen, Annehmen nur durch die angefragte Seite, Gelesen nur durch den Empfänger, nichts für `anon`. App: Tab Freunde, Chat, Spot schicken.
 Offen vor dem öffentlichen Test: Blockieren und Melden im Chat; Konto löschen entfernt Nachrichten (Fremdschlüssel löschen schon mit); Mitgliederliste (alle sichtbar) auf Suche per Benutzername umstellen; Push-Nachrichten (braucht eigenen Build, nur mit Zustimmung); Meldung „neuer Spot hochgeladen“ an Freunde als Feed-Eintrag.
+
+## 12. Creator-Guides (29.11.2026)
+Idee: Ein Creator (z. B. ein Model aus Barcelona) zeigt „Street Spots in Barcelona“ als Guide mit seinen Fotos und Tipps. Hebt Locara von Foto-Spot-Apps für Fotografen ab (Zielgruppe: Social Media, Influencer, Leute, die sich zeigen und bei anderen abschauen).
+- **Schritt 1 ✅ 29.11.:** Datenbank (Migration 0016, Rechte getestet), Kachel im Feed, Guide-Seite. Erster Guide „Street Spots in Barcelona“ vom **Locara-Team** (Platzhalter mit 10 vorhandenen Barcelona-Spots, Tipps zu Licht/Zeit). Noch kein Creator-Guide: dafür fehlen Profilname, Instagram-Name, Orte, Tipps, Fotos und Zustimmung des Creators.
+- **Schritt 2:** Creator-Seite (alle Guides und Spots eines Creators) und Creator-Zeichen am Profil.
+- **Schritt 3:** Guides in der App selbst erstellen (zuerst nur Admins), mit Foto-Auswahl aus den Uploads des Creators.

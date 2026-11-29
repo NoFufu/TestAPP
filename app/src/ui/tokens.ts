@@ -179,3 +179,6 @@ export const hotZone = { color: '#FF5A36', merge: 450, min: 5, base: 200, per: 4
 
 /** Locara-Symbol im Header (logische Pixel) */
 export const logo = { size: 36 } as const;
+
+/** Guide-Kachel (Höhe, Avatar-Größe in Pixeln) */
+export const guideCard = { height: 260, avatar: 28 } as const;

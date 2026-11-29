@@ -170,3 +170,10 @@ Name **Locara** ist vorläufig (Marke/Store nicht geprüft). Geändert nur: Anze
 
 ## Mehr Farbe: Akzent (28.11.)
 `accent` (Lila) trägt jetzt: Hauptknöpfe (`Button primary`, Text `onAccent`), Rahmen von `secondary`, gewählte Chips, Strich unter dem gewählten Reiter, aktiver Knopf der Tab-Leiste, Filter-Knopf der Suche. Dunkel `#9A8BEA` mit dunklem Text (6:1), hell `#6A55B8` mit weißem Text (5.8:1). Mood-Ringe etwas kräftiger. Kirsche bleibt nur für Merken/Likes/Ungelesen.
+
+## Guides (Creator-Guides)
+Von Hand sortierte Listen mit Tipp pro Spot. Tabellen `guides`, `guide_spots`, `creators` (Migration 0016): Lesen für alle (Entwürfe nur Admins), Schreiben nur Admins. Das Creator-Zeichen liegt bewusst in `creators` und nicht an `profiles`, weil jeder sein Profil ändern darf. Instagram-Name wird gespeichert (nur Buchstaben, Zahlen, Punkt, Unterstrich), die URL baut die App (`instagramUrl`).
+- **`GuideCard` / `GuideBanner`** (`src/components/GuideCard.tsx`): ganzes Foto, Rand in `accent`, „GUIDE“ und große Zahl „n TOP“ (aus der Spot-Anzahl, Stufe `hero`), Titel, Autor (Avatar mit Akzent-Ring bzw. Locara-Symbol bei „Locara-Team“). Im Feed oberhalb des Rasters, nur ohne Filter und nur für die gewählte Stadt, ab 3 verfügbaren Spots.
+- **Guide-Screen** (`app/guide/[key].tsx`): Kopf, Autor mit Instagram-Knopf, „Inspiration“ (Einleitung), die Spots der Reihe nach (Foto mit Platz-Nummer, Name, Merken, Tipp-Karte mit Glühbirne), am Ende die Karte (`ListSpots mapOnly`).
+- Foto je Spot: Foto des Creators (`photo_id`), sonst Titelbild des Spots. Titelbild des Guides: erster Spot mit echtem/KI-Foto (`guideCover`).
+- Tipps nur zu Licht, Zeit und Blickwinkel, keine Klamotten- oder Markenangaben.

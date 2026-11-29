@@ -4,7 +4,9 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CollectionCard } from '../../src/components/CollectionCard';
 import { CityButton, FilterBar } from '../../src/components/ui';
+import { GuideCard } from '../../src/components/GuideCard';
 import { MoodStories } from '../../src/components/MoodStories';
+import { guideCover, resolveGuide, useGuides } from '../../src/lib/guides';
 import { useScrollTopOnTab } from '../../src/lib/scrollTop';
 import { collectionsFor } from '../../src/data/collections';
 import { AI_SPOT_IDS, PHOTO_SPOT_IDS } from '../../src/data/images';
@@ -17,10 +19,14 @@ const CHUNK = 10;
 /** Home: Raster mit allen Fotos der Spots (leer und mit Person). Tippen öffnet den Spot groß. */
 export default function Home() {
   const c = useColors();
+  const { guides, reload: reloadGuides } = useGuides();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useScrollTopOnTab('index', scroll);
   const { visible, spots, city, filters, moodFilter, source, reload, saved, toggleSave } = useStore();
   // Sammlungen nur ohne Filter, sonst passt die Karte nicht zum Feed.
+  // Guides der Stadt (nur ohne Filter, sonst passt die Kachel nicht zum Feed)
+  const shownGuides = useMemo(() => (filters.size || moodFilter ? [] : guides
+    .filter((g) => g.city === city).map((g) => ({ g, items: resolveGuide(g, spots) })).filter((x) => x.items.length >= 3)), [guides, spots, city, filters, moodFilter]);
   const cols = useMemo(() => (filters.size || moodFilter ? [] : collectionsFor(spots, city)), [spots, city, filters, moodFilter]);
 
   const pins = useMemo<Pin[]>(() => {
@@ -47,7 +53,7 @@ export default function Home() {
       <ScrollView
         ref={scroll}
         stickyHeaderIndices={[1]}
-        refreshControl={<RefreshControl refreshing={false} onRefresh={reload} tintColor={c.asphalt} />}
+        refreshControl={<RefreshControl refreshing={false} onRefresh={() => { reload(); reloadGuides(); }} tintColor={c.asphalt} />}
         contentContainerStyle={{ paddingBottom: dock.clearance }}
       >
         <View style={st.bar}>
@@ -62,6 +68,7 @@ export default function Home() {
         </View>
         {/* Mood-Kreise scrollen mit weg: nur ganz oben sichtbar */}
         <MoodStories />
+        {shownGuides.map(({ g, items }) => <GuideCard key={g.key} guide={g} cover={guideCover(items)} count={items.length} />)}
         {source === 'loading' ? (
           <View style={st.loading} accessible accessibilityLabel="Spots werden geladen">
             <Skeleton style={{ flex: 1, height: 260, borderRadius: 16 }} />

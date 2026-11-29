@@ -38,6 +38,16 @@ const server = http.createServer((req, res) => {
     await p.mouse.move(200, 500); await p.mouse.wheel(0, 700); await p.waitForTimeout(600);
     await shot('2-home-gescrollt');
     await p.mouse.wheel(0, -2000); await p.waitForTimeout(400);
+    // Barcelona: Guide-Kachel im Feed und die Guide-Seite
+    await p.getByLabel(/Stadt: Bielefeld/).first().click().catch(() => {});
+    await p.waitForTimeout(1800); await shot('2b-home-barcelona');
+    const guide = p.getByLabel(/^Guide:/).first();
+    if (await guide.count()) {
+      await guide.click(); await p.waitForTimeout(2500); await shot('2c-guide');
+      await p.mouse.move(200, 500); await p.mouse.wheel(0, 900); await p.waitForTimeout(800); await shot('2d-guide-spots');
+      await p.getByLabel('Schließen').first().click().catch(() => {}); await p.waitForTimeout(600);
+    }
+    await p.getByLabel(/Stadt: Barcelona/).first().click().catch(() => {}); await p.waitForTimeout(1200);
     await p.getByLabel('Suchen und filtern').first().click().catch(() => {});
     await p.waitForTimeout(1200); await shot('3-suche');
     await p.getByLabel('Schließen').first().click().catch(() => {}); await p.waitForTimeout(600);

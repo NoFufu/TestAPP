@@ -7,7 +7,7 @@ import { Image } from 'expo-image';
 import { GlowPress, PhotoGrid, PhotoPin, T, radius, space, thumbSize, useColors, useIsDark } from '../ui';
 
 /** Spots einer Liste: Raster + Karte. Gemeinsam für eigene und geteilte Listen. */
-export function ListSpots({ spots, ranked }: { spots: (Spot & { dist: number })[]; ranked?: boolean }) {
+export function ListSpots({ spots, ranked, mapOnly }: { spots: (Spot & { dist: number })[]; ranked?: boolean; mapOnly?: boolean }) {
   const c = useColors();
   const dark = useIsDark();
   const { width } = useWindowDimensions();
@@ -17,7 +17,7 @@ export function ListSpots({ spots, ranked }: { spots: (Spot & { dist: number })[
   const onMap = spots.filter((s) => (s.city ?? 'Bielefeld') === city);
   return (
     <View style={{ gap: space.lg }}>
-      {ranked ? (
+      {mapOnly ? null : ranked ? (
         // Rangliste: große Nummer, Vorschaubild, Name, Viertel und Entfernung
         <View style={[st.pad, { gap: space.sm }]}>
           {spots.map((s, i) => (

@@ -53,6 +53,7 @@ Jeder kann Spots hochladen, so einfach wie ein Inserat bei Vinted. Die App prüf
 | **1d · Echter Standort** | `expo-location`: Entfernungen und Startausschnitt der Karte nach echtem Standort | offen |
 | **2 · Testphase** | TestFlight (iOS) + interner Test (Play) mit 30–100 Leuten in Bielefeld, 200–500 Spots vorbefüllen | offen |
 | **3 · Launch-Features** | Outfit-Fotos an Spots, Social Credits, Abo via RevenueCat, Profile | offen |
+| **3b · Creator-Guides** ✅ Schritt 1 (29.11.) | Guides mit Tipps und Fotos von Creatorn (z. B. „Street Spots in Barcelona“). Schritt 1: Datenbank + Feed-Kachel + Guide-Seite, erster Guide vom Locara-Team. Offen: Creator-Seite, Guides in der App erstellen, erster echter Creator-Guide (siehe PRODUKT-PLAN Kap. 12) | 🔶 Schritt 1 fertig |
 | **4 · Wachstum** | weitere Städte, Café-Betreiber tragen sich selbst ein, Jahresabo | offen |
 
 ### Phase 1b im Detail (nächste Schritte)
